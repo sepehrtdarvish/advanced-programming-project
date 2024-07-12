@@ -1,0 +1,14 @@
+<!-- UserPage.fxml -->
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Button?>
+<VBox fx:id="root" alignment="CENTER" spacing="20" xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml" fx:controller="Bank.UserLogSignInController" stylesheets="@dark-theme.css">
+    <Label text="Do you have an account?"  styleClass="question"/>
+    <Label text=" "  styleClass="spacer"/>
+    <VBox alignment="CENTER" spacing="10" styleClass="button-container">
+        <Button text="SignIn" onAction="#openUserSignInForm" />
+        <Button text="LogIn" onAction="#openUserLogInForm" />
+        <Button text="Back" onAction="#back" />
+    </VBox>
+</VBox>

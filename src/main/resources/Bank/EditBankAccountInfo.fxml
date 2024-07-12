@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns:fx="http://javafx.com/fxml" fx:controller="Bank.EditBankAccountInfo" stylesheets="@dark-theme.css">
+    <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+    <spacing>10</spacing>
+
+    <Label text="Bank Accounts:"/>
+    <Label fx:id="dynamicLabel" text="Default Text"/>
+    <TextField fx:id="inputField" promptText="choose"/>
+    <Label text="enter:"/>
+    <TextField fx:id="nameField" promptText="Name"/>
+    <TextField fx:id="lastNameField" promptText="Last Name"/>
+    <TextField fx:id="phoneNumberField" promptText="phone Number"/>
+    <TextField fx:id="NationalNumberField" promptText="National Number"/>
+    <TextField fx:id="passwordField" promptText="Password"/>
+
+    <Button text="Submit" onAction="#handleSubmitButtonAction"/>
+    <Button text="Back" onAction="#handleBackButtonAction"/>
+
+</VBox>

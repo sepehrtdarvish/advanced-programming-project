@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns:fx="http://javafx.com/fxml" fx:controller="Bank.ManagerMenuController" stylesheets="@dark-theme.css">
+    <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+    <spacing>10</spacing>
+
+    <Button text="View bank accounts" onAction="#handleViewBankAccounts"/>
+    <Button text="Add admin" onAction="#handleAddAdmin"/>
+    <Button text="View admin accounts" onAction="#handleViewAdminAccounts"/>
+    <Button text="Edit admins info" onAction="#handleEditAdminsInfo"/>
+    <Button text="Edit BankAccounts info" onAction="#handleEditBankAccountsInfo"/>
+    <Button text="View support message" onAction="#handleViewSupportMessage"/>
+    <Button text="Bank Treasury" onAction="#handleBankTreasury"/>
+    <Button text="Settings" onAction="#handleSettings"/>
+    <Button text="Paya transactions" onAction="#handlePayaTransactions"/>
+    <Button text="Bonus Funds" onAction="#handleBonusFunds"/>
+    <Button text="Log out" onAction="#handleLogOut"/>
+</VBox>

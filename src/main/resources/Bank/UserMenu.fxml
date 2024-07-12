@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns:fx="http://javafx.com/fxml" fx:controller="Bank.UserMenuController" stylesheets="@dark-theme.css" alignment="CENTER">
+    <padding><Insets top="20" right="10" bottom="10" left="10"/></padding>
+    <spacing>20</spacing>
+
+    <Label text="Dashboard" styleClass="title-label"/>
+    <Label text="" styleClass="title-label"/>
+
+    <VBox alignment="CENTER" spacing="10" styleClass="button-container">
+        <Button text="Account Recharge" onAction="#handleAccountRecharge"/>
+        <Button text="Transfer to Another Card" onAction="#handleTransferToAnotherCard"/>
+        <Button text="Withdrawal from Account" onAction="#handleWithdrawalFromAccount"/>
+        <Button text="Account Balance" onAction="#handleAccountBalance"/>
+        <Button text="Get Transactions" onAction="#handleGetTransactions"/>
+        <Button text="Contacts" onAction="#handleContacts"/>
+        <Button text="Get Support" onAction="#handleGetSupport"/>
+        <Button text="Investment Funds" onAction="#handleInvestmentFunds"/>
+        <Button text="Phone Credit" onAction="#handlePhoneCredit"/>
+        <Button text="Log Out" onAction="#handleLogOut"/>
+    </VBox>
+</VBox>

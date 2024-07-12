@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns:fx="http://javafx.com/fxml" fx:controller="Bank.TransferMoneyOptionsController" stylesheets="@dark-theme.css" alignment="CENTER" spacing="10">
+    <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+
+    <Label text="How do you want to transfer money" styleClass="question"/>
+    <Label text="" styleClass="question"/>
+
+    <Button text="Card-to-Card Transfer" onAction="#handleCardToCard"/>
+    <Button text="Interbank Bridge Transfer (Pol)" onAction="#handleInterbankBridge"/>
+    <Button text="Stable Interbank Transfer (Paya)" onAction="#handleStableInterbank"/>
+    <Button text="Feri to Feri" onAction="#handleFeriToFeri"/>
+    <Button text="Through Contacts" onAction="#handleFeriToFeri"/>
+    <Button text="Back" onAction="#handleBack"/>
+</VBox>

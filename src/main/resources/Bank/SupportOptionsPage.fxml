@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="Bank.SupportOptionsPageController" stylesheets="@dark-theme.css" alignment="CENTER">
+    <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+    <spacing>10</spacing>
+
+    <Label text="Do you need any help?" styleClass="title-label"/>
+    <Label text="" styleClass="title-label"/>
+
+    <Label text="Choose an option: " styleClass="question"/>
+    <RadioButton text="Transfer Problems" fx:id="option1" toggleGroup="$optionsGroup"/>
+    <RadioButton text="Profile Edit Problems" fx:id="option2" toggleGroup="$optionsGroup"/>
+    <RadioButton text="Transaction Problems" fx:id="option3" toggleGroup="$optionsGroup"/>
+    <RadioButton text="Profit Problems" fx:id="option4" toggleGroup="$optionsGroup"/>
+
+    <Label text="Enter your text:" styleClass="reqular"/>
+    <TextField fx:id="inputField"/>
+
+    <Button text="Submit" onAction="#handleSubmitAction"/>
+    <Button text="Back" onAction="#handleBackAction"/>
+</VBox>

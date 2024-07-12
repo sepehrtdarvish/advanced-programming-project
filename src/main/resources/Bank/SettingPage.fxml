@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Bank.SettingPageController" stylesheets="@dark-theme.css" >
+    <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+    <spacing>10</spacing>
+
+    <Label fx:id="label1" text="commission CardToCard:" />
+    <TextField fx:id="textField1" />
+    <Button text="Submit" onAction="#updateVariable1"/>
+
+    <Label fx:id="label2" text="commission InterbankBridge" />
+    <TextField fx:id="textField2" />
+    <Button text="Submit" onAction="#updateVariable2"/>
+
+    <Label fx:id="label3" text= "commission paya" />
+    <TextField fx:id="textField3" />
+    <Button text="Submit" onAction="#updateVariable3"/>
+    <Button text="Back" onAction="#BackButton"/>
+
+</VBox>

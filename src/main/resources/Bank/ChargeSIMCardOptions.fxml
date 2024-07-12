@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="Bank.ChargeSIMCardOptions" spacing="10" alignment="CENTER" padding="20">
+    <Button text="My Number" onAction="#handleButton1"/>
+    <Button text="Another Number" onAction="#handleButton2"/>
+    <Button text="My Contacts" onAction="#handleButton3"/>
+</VBox>
