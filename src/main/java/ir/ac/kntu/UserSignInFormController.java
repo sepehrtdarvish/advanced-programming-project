@@ -1,4 +1,4 @@
-package ir.ac.kntu;
+package Bank;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
@@ -6,6 +6,8 @@ import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
+
+import java.util.Objects;
 
 public class UserSignInFormController {
 
@@ -88,18 +90,25 @@ public class UserSignInFormController {
             passwordError.setText("invalid");
             isValid = false;
         }
-
-        if (isValid) {
-            BankAccount bankAccount = new BankAccount(firstName, lastName, phoneNumber, nationalCode, password, true);
+        boolean valid = true;
+        for (BankAccount bankAccount : BankSystem.getBankAccounts().values()) {
+            if (Objects.equals(bankAccount.getPhoneNumber(), phoneNumber)) {
+                showAlert("error", "phone number already exists");
+                valid = false;
+            }
+        }
+        if (isValid && valid) {
+            BankAccount bankAccount = new BankAccount(firstName, lastName, phoneNumber, nationalCode, password, false);
             BankSystem.addBankAccount(bankAccount);
             BankSystem.addVerifyRequest(bankAccount);
             showAlert("Submit", "You can log in after you get verified");
             SceneManager.getInstance().changeScene("UserLogSignIn.fxml");
-
         }
 
-
     }
+
+
+
 
     private void showAlert(String title, String message) {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);

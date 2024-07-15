@@ -1,4 +1,4 @@
-package ir.ac.kntu;
+package Bank;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -42,30 +42,31 @@ public class SupportOptionsPageController {
         if (selectedRadioButton != null) {
             String selectedOption = selectedRadioButton.getText();
             String inputText = inputField.getText();
-            String message = "";
 
             switch (selectedOption) {
-                case "Option 1":
+                case "Transfer Problems":
                     Support support1 = new Support(inputText, new Date(), UserWorking.bankAccount, SupportType.transferProblems);
                     BankSystem.addSupportMessage(support1);
+                    System.out.println(support1.supportToString());
                     SceneManager.getInstance().changeScene("UserMenu.fxml");
                     break;
-                case "Option 2":
+                case "Profile Edit Problems":
                     Support support2 = new Support(inputText, new Date(), UserWorking.bankAccount, SupportType.profileEditProblems);
                     BankSystem.addSupportMessage(support2);
                     SceneManager.getInstance().changeScene("UserMenu.fxml");
                     break;
-                case "Option 3":
+                case "Transaction Problems":
                     Support support3 = new Support(inputText, new Date(), UserWorking.bankAccount, SupportType.transactionProblems);
                     BankSystem.addSupportMessage(support3);
                     SceneManager.getInstance().changeScene("UserMenu.fxml");
                     break;
-                case "Option 4":
+                case "Profit Problems":
                     Support support4 = new Support(inputText, new Date(), UserWorking.bankAccount, SupportType.profitProblems);
                     BankSystem.addSupportMessage(support4);
                     SceneManager.getInstance().changeScene("UserMenu.fxml");
                     break;
             }
+            SceneManager.getInstance().changeScene("UserMenu.fxml");
         } else {
             showAlert("Error", "No option selected.");
         }

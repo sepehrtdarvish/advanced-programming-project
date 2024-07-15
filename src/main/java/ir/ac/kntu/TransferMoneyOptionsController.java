@@ -1,4 +1,4 @@
-package ir.ac.kntu;
+package Bank;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -26,9 +26,30 @@ public class TransferMoneyOptionsController {
 
     @FXML
     private void handleFeriToFeri() {
-        // کد مربوط به انتقال فوری به فوری
-        System.out.println("Feri to Feri selected");
+        SceneManager.getInstance().changeScene("FeriToFeri.fxml");
     }
+
+    @FXML
+    private void handleContact() {
+        StringBuilder contacts = new StringBuilder();
+        int index = 0;
+        for (BankAccount contact : UserWorking.bankAccount.getContacts()) {
+            index += 1;
+            contacts.append(index)
+                    .append("- ")
+                    .append(contact.getFirstName())
+                    .append(", ")
+                    .append(contact.getPhoneNumber())
+                    .append("\n-------------------\n");
+        }
+
+        SceneManager.getInstance().changeScene("TransferToContact.fxml");
+        TransferToContact controller = (TransferToContact) SceneManager.getInstance().getCurrentController();
+        if (controller != null) {
+            controller.setDynamicLabelText(contacts.toString());
+        }
+    }
+
 
     @FXML
     private void handleBack() {

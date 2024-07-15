@@ -1,4 +1,4 @@
-package ir.ac.kntu;
+package Bank;
 
 import java.util.Date;
 
@@ -14,8 +14,8 @@ public class Support{
         setSupportType(supportType);
     }
 
-    @Override
-    public String toString() {
+
+    public String supportToString() {
         return "Support Massage from " + user.getFirstName() + " " + user.getLastName() + "\n Massage: " + getSupportRequest() + "\nDate: " + getDate();
     }
 

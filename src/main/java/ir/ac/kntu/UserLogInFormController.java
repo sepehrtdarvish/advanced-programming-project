@@ -1,10 +1,7 @@
-package ir.ac.kntu;
+package Bank;
 
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.PasswordField;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 
 public class UserLogInFormController {
 
@@ -35,12 +32,23 @@ public class UserLogInFormController {
 
         BankAccount bankAccount = BankSystem.getBankAccounts().get(phoneNumber);
         if (bankAccount.getPassword().equals(password)) {
-            SceneManager.getInstance().changeScene("UserMenu.fxml");
-            UserWorking.bankAccount = bankAccount;
+            if(bankAccount.getIsVerified()) {
+                SceneManager.getInstance().changeScene("UserMenu.fxml");
+                UserWorking.bankAccount = bankAccount;
+            } else{
+                showAlert("error", "not Verified yet");
+            }
         } else {
             passwordError.setText("invalid");
         }
 
-            // Assume the validation passes and proceed
+    }
+
+    private void showAlert(String title, String message) {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
     }
 }

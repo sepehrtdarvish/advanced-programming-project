@@ -22,6 +22,7 @@
         <Button text="Get Support" onAction="#handleGetSupport"/>
         <Button text="Investment Funds" onAction="#handleInvestmentFunds"/>
         <Button text="Phone Credit" onAction="#handlePhoneCredit"/>
+        <Button text="Loans" onAction="#handleLoans"/>
         <Button text="Log Out" onAction="#handleLogOut"/>
     </VBox>
 </VBox>

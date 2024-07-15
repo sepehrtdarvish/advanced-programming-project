@@ -1,4 +1,4 @@
-package ir.ac.kntu;
+package Bank;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -12,8 +12,6 @@ public class CreateInvestmentFundPageController {
     @FXML
     private RadioButton option1;
 
-    @FXML
-    private RadioButton option2;
 
     @FXML
     private RadioButton option3;
@@ -28,7 +26,6 @@ public class CreateInvestmentFundPageController {
     private void initialize() {
         optionsGroup = new ToggleGroup();
         option1.setToggleGroup(optionsGroup);
-        option2.setToggleGroup(optionsGroup);
         option3.setToggleGroup(optionsGroup);
     }
 
@@ -38,20 +35,19 @@ public class CreateInvestmentFundPageController {
         if (selectedRadioButton != null) {
             String selectedOption = selectedRadioButton.getText();
             String inputText = inputField.getText();
-            String message = "";
 
             switch (selectedOption) {
-                case "Option 1":
+                case "Saving":
                     InvestmentFund investmentFund1 = new InvestmentFund(inputText, FundType.SAVINGS, false);
                     UserWorking.bankAccount.addInvestmentFund(investmentFund1);
                     SceneManager.getInstance().changeScene("UserMenu.fxml");
                     break;
-                case "Option 2":
+                case "Remaining":
                     InvestmentFund investmentFund2 = new InvestmentFund(inputText, FundType.REMAINING, false);
                     UserWorking.bankAccount.addInvestmentFund(investmentFund2);
                     SceneManager.getInstance().changeScene("UserMenu.fxml");
                     break;
-                case "Option 3":
+                case "Bonus":
                     InvestmentFund investmentFund3 = new InvestmentFund(inputText, FundType.BONUS, false);
                     UserWorking.bankAccount.addInvestmentFund(investmentFund3);
                     SceneManager.getInstance().changeScene("UserMenu.fxml");
@@ -65,7 +61,7 @@ public class CreateInvestmentFundPageController {
 
     @FXML
     private void handleBackAction(ActionEvent event) {
-        SceneManager.getInstance().changeScene("InvestmentFundOptionPage.fxml");
+        SceneManager.getInstance().changeScene("UserMenu.fxml");
     }
 
     private void showAlert(String title, String message) {

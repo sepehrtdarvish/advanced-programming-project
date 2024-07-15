@@ -1,4 +1,4 @@
-package ir.ac.kntu;
+package Bank;
 
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;

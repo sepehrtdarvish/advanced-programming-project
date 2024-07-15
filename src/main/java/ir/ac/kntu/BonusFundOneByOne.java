@@ -1,4 +1,4 @@
-package ir.ac.kntu;
+package Bank;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;

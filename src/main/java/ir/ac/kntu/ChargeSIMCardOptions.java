@@ -1,4 +1,4 @@
-package ir.ac.kntu;
+package Bank;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
@@ -9,17 +9,17 @@ public class ChargeSIMCardOptions {
 
     @FXML
     private void handleButton1() {
-        //showAlert("Button 1 clicked!");
+        SceneManager.getInstance().changeScene("SIMCardChargeWithdraw.fxml");
     }
 
     @FXML
     private void handleButton2() {
-        //showAlert("Button 2 clicked!");
+        SceneManager.getInstance().changeScene("AnotherSIMCardCharge.fxml");
     }
 
     @FXML
     private void handleButton3() {
-        //showAlert("Button 3 clicked!");
+        SceneManager.getInstance().changeScene("ChargeContactSIMCard.fxml");
     }
 
     private void showAlert(String title, String message) {

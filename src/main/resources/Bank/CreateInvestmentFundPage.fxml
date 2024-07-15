@@ -6,19 +6,21 @@
 <?import javafx.scene.control.RadioButton?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
 
-<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="Bank.CreateInvestmentFundPageController" stylesheets="@dark-theme.css">
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="Bank.CreateInvestmentFundPageController" stylesheets="@dark-theme.css" alignment="CENTER">
     <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
     <spacing>10</spacing>
 
-    <Label text="Choose an option:"/>
-    <RadioButton text="Saving" fx:id="option1" toggleGroup="$optionsGroup"/>
-    <RadioButton text="Remaining" fx:id="option2" toggleGroup="$optionsGroup"/>
-    <RadioButton text="Bonus" fx:id="option3" toggleGroup="$optionsGroup"/>
+    <Label text="Create an Investment Fund:" styleClass="title-label" alignment="CENTER"/>
+    <RadioButton text="Saving" fx:id="option1" toggleGroup="$optionsGroup" alignment="CENTER"/>
+    <RadioButton text="Bonus" fx:id="option3" toggleGroup="$optionsGroup" alignment="CENTER"/>
 
-    <Label text="Enter your investment fund name:"/>
+    <Label text="Enter your investment fund name:" styleClass="question" alignment="CENTER"/>
     <TextField fx:id="inputField"/>
 
-    <Button text="Submit" onAction="#handleSubmitAction"/>
-    <Button text="Back" onAction="#handleBackAction"/>
+    <HBox alignment="CENTER" spacing="10">
+        <Button text="Submit" onAction="#handleSubmitAction"/>
+        <Button text="Back" onAction="#handleBackAction"/>
+    </HBox>
 </VBox>

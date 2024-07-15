@@ -11,8 +11,9 @@
     <spacing>10</spacing>
 
     <Label text="Bank Accounts:"/>
-    <Label fx:id="dynamicLabel" text="Default Text"/>
+    <Label fx:id="dynamicLabel" text="Default Text" styleClass="subtitle-label"/>
     <TextField fx:id="inputField" promptText="choose"/>
+    <TextField fx:id="inputField2" promptText="Money"/>
     <Label text="enter:"/>
     <TextField fx:id="nameField" promptText="Name"/>
     <TextField fx:id="lastNameField" promptText="Last Name"/>

@@ -14,34 +14,34 @@
     <hgap>20</hgap>
     <vgap>10</vgap>
 
-    <Label text="Name" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+    <Label text="Name" GridPane.rowIndex="0" GridPane.columnIndex="0" styleClass="question"/>
     <TextField fx:id="firstNameField" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
     <Label fx:id="firstNameError" textFill="red" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
 
-    <Label text="Last Name" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+    <Label text="Last Name" GridPane.rowIndex="2" GridPane.columnIndex="0" styleClass="question"/>
     <TextField fx:id="lastNameField" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
     <Label fx:id="lastNameError" textFill="red" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
 
-    <Label text="Phone Number" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+    <Label text="Phone Number" GridPane.rowIndex="4" GridPane.columnIndex="0" styleClass="question"/>
     <TextField fx:id="phoneNumberField" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
     <Label fx:id="phoneNumberError" textFill="red" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
 
-    <Label text="National Number" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+    <Label text="National Number" GridPane.rowIndex="6" GridPane.columnIndex="0" styleClass="question"/>
     <TextField fx:id="nationalCodeField" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
     <Label fx:id="nationalCodeError" textFill="red" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
 
-    <Label text="Password" GridPane.rowIndex="8" GridPane.columnIndex="0"/>
+    <Label text="Password" GridPane.rowIndex="8" GridPane.columnIndex="0" styleClass="question"/>
     <PasswordField fx:id="passwordField" GridPane.rowIndex="8" GridPane.columnIndex="1"/>
     <Label fx:id="passwordError" textFill="red" GridPane.rowIndex="9" GridPane.columnIndex="1"/>
 
-    <Label text="Support Types" GridPane.rowIndex="10" GridPane.columnIndex="0"/>
+    <Label text="Support Types" GridPane.rowIndex="10" GridPane.columnIndex="0" styleClass="question"/>
     <CheckBox text="Transfer Problems" fx:id="option1" GridPane.rowIndex="10" GridPane.columnIndex="1"/>
     <CheckBox text="Profile Edit Problems" fx:id="option2" GridPane.rowIndex="11" GridPane.columnIndex="1"/>
     <CheckBox text="Transaction Problems" fx:id="option3" GridPane.rowIndex="12" GridPane.columnIndex="1"/>
     <CheckBox text="Profit Problems" fx:id="option4" GridPane.rowIndex="13" GridPane.columnIndex="1"/>
     <CheckBox text="Verify Request" fx:id="option5" GridPane.rowIndex="14" GridPane.columnIndex="1"/>
 
-    <Label text="Admin Type" GridPane.rowIndex="15" GridPane.columnIndex="0"/>
+    <Label text="Admin Type" GridPane.rowIndex="15" GridPane.columnIndex="0" styleClass="question"/>
     <RadioButton text="Manager" fx:id="option6" GridPane.rowIndex="15" GridPane.columnIndex="1"/>
     <RadioButton text="Admin" fx:id="option7" GridPane.rowIndex="16" GridPane.columnIndex="1"/>
 

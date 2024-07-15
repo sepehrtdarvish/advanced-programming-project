@@ -1,4 +1,4 @@
-package ir.ac.kntu;
+package Bank;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -20,8 +20,14 @@ public class Main extends Application {
 
     public static void main(String[] args) {
         if (BankSystem.getAdmins().values().isEmpty()) {
-            Admin manager = new Admin("sepehr", "darvishi", "1", "0200431370", "Pass123@", AdminType.Manager, new ArrayList<SupportType>());
+            Admin manager = new Admin("sepehr", "darvishi", "1", "0200431370", "1", AdminType.Manager, new ArrayList<SupportType>());
             BankSystem.addAdmin(manager);
+        }
+        if (BankSystem.getBankAccounts().values().isEmpty()) {
+            BankAccount bankAccount = new BankAccount("sepehr", "darvishi", "1", "04337324320", "1",true);
+            BankSystem.addBankAccount(bankAccount);
+            BankAccount bankAccount2 = new BankAccount("sep", "darv", "2", "32132123221", "1",true);
+            BankSystem.addBankAccount(bankAccount2);
         }
         launch(args);
     }

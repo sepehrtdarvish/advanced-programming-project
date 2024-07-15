@@ -1,4 +1,4 @@
-package ir.ac.kntu;
+package Bank;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -10,82 +10,95 @@ public class ManagerMenuController {
 
     @FXML
     private void handleViewBankAccounts(ActionEvent event) {
-        String bankAccsInStr = "" ;
-        if (BankSystem.getBankAccounts().values().isEmpty()){
-            bankAccsInStr = "No bank accounts found!";
-        }
-        int i = 0;
-        for (BankAccount bankAccount: BankSystem.getBankAccounts().values()){
-            bankAccsInStr += (i + "- " + bankAccount.toString() + "\n");
-            i += 1;
-        }
-        SceneManager.getInstance().changeScene("ShowBankAccounts.fxml");
-        ShowBankAccountsController controller = (ShowBankAccountsController) SceneManager.getInstance().getCurrentController();
-        if (controller != null) {
-            controller.setVariable(bankAccsInStr);
-        }
+            String bankAccsInStr = "";
+            if (BankSystem.getBankAccounts().values().isEmpty()) {
+                bankAccsInStr = "No bank accounts found!";
+            }
+            int i = 0;
+            for (BankAccount bankAccount : BankSystem.getBankAccounts().values()) {
+                bankAccsInStr += (i + "- " + bankAccount.toString() + "\n");
+                i += 1;
+            }
+            SceneManager.getInstance().changeScene("ShowBankAccounts.fxml");
+            ShowBankAccountsController controller = (ShowBankAccountsController) SceneManager.getInstance().getCurrentController();
+            if (controller != null) {
+                controller.setVariable(bankAccsInStr);
+            }
+
     }
 
     @FXML
     private void handleAddAdmin(ActionEvent event) {
-        SceneManager.getInstance().changeScene("AdminSignInForm.fxml");
+        if (UserWorking.admin.getAdminType() == AdminType.Manager) {
+            SceneManager.getInstance().changeScene("AdminSignInForm.fxml");
+        } else {
+            showAlert("error", "you dont have access!");
+        }
     }
 
     @FXML
     private void handleViewAdminAccounts(ActionEvent event) {
-        StringBuilder adminInStr = new StringBuilder();
-        int i = 1;
-        for (Admin admin: BankSystem.getAdmins().values()){
-            adminInStr.append(i).append("- ").append(admin.toString()).append("\n");
-            i += 1;
+        if (UserWorking.admin.getAdminType() == AdminType.Manager) {
+            StringBuilder adminInStr = new StringBuilder();
+            int i = 1;
+            for (Admin admin : BankSystem.getAdmins().values()) {
+                adminInStr.append(i).append("- ").append(admin.toString()).append("\n");
+                i += 1;
+            }
+            SceneManager.getInstance().changeScene("ShowAdminsPage.fxml");
+            ShowAdminPageController controller = (ShowAdminPageController) SceneManager.getInstance().getCurrentController();
+            controller.setVariable(adminInStr.toString());
+        } else{
+            showAlert("error", "you dont have access!");
         }
-        SceneManager.getInstance().changeScene("ShowAdminsPage.fxml");
-        ShowAdminPageController controller = (ShowAdminPageController) SceneManager.getInstance().getCurrentController();
-        controller.setVariable(adminInStr.toString());
     }
 
     @FXML
     private void handleEditAdminsInfo(ActionEvent event) {
-        StringBuilder adminInStr = new StringBuilder();
-        int i = 1;
-        for (Admin admin: BankSystem.getAdmins().values()){
-            adminInStr.append(i).append("- ").append(admin.toString()).append("\n");
-            i += 1;
-        }
-        SceneManager.getInstance().changeScene("EditAdminInfo.fxml");
-        EditAdminInfoController controller = (EditAdminInfoController) SceneManager.getInstance().getCurrentController();
-        if (controller != null) {
-            controller.setDynamicLabelText(adminInStr.toString());
+        if (UserWorking.admin.getAdminType() == AdminType.Manager) {
+            StringBuilder adminInStr = new StringBuilder();
+            int i = 1;
+            for (Admin admin : BankSystem.getAdmins().values()) {
+                adminInStr.append(i).append("- ").append(admin.toString()).append("\n");
+                i += 1;
+            }
+            SceneManager.getInstance().changeScene("EditAdminInfo.fxml");
+            EditAdminInfoController controller = (EditAdminInfoController) SceneManager.getInstance().getCurrentController();
+            if (controller != null) {
+                controller.setDynamicLabelText(adminInStr.toString());
+            }
+        } else{
+            showAlert("error", "you dont have access!");
         }
     }
 
     @FXML
     private void handleEditBankAccountsInfo(ActionEvent event) {
-        String bankAccsInStr = "" ;
-        if (BankSystem.getBankAccounts().values().isEmpty()){
-            bankAccsInStr = "No bank accounts found!";
-        }
-        int i = 0;
+        StringBuilder bankAccsInStr = new StringBuilder();
+        int i = 1;
         for (BankAccount bankAccount: BankSystem.getBankAccounts().values()){
-            bankAccsInStr += (i + "- " + bankAccount.toString() + "\n");
+            bankAccsInStr.append(i).append("- ").append(bankAccount.toString()).append("\n");
             i += 1;
         }
-        SceneManager.getInstance().changeScene("ShowBankAccounts.fxml");
-        ShowBankAccountsController controller = (ShowBankAccountsController) SceneManager.getInstance().getCurrentController();
+        SceneManager.getInstance().changeScene("EditBankAccountInfo.fxml");
+        EditBankAccountInfo controller = (EditBankAccountInfo) SceneManager.getInstance().getCurrentController();
         if (controller != null) {
-            controller.setVariable(bankAccsInStr);
-        }    }
+            controller.setDynamicLabelText(bankAccsInStr.toString());
+        }
+    }
 
     @FXML
     private void handleViewSupportMessage(ActionEvent event) {
-        String bankAccsInStr = "";
+        StringBuilder bankAccsInStr = new StringBuilder();
         for (Support support : BankSystem.getSupportMessages()) {
-            bankAccsInStr += (support.toString() + "\n");
+            if (UserWorking.admin.getSupportTypeList().contains(support.getSupportType())) {
+                bankAccsInStr.append(support.supportToString()).append("\n");
+            }
         }
         SceneManager.getInstance().changeScene("ShowSupportMessages.fxml");
         ShowSupportMessagesController controller = (ShowSupportMessagesController) SceneManager.getInstance().getCurrentController();
         if (controller != null) {
-            controller.setVariable(bankAccsInStr);
+            controller.setVariable(bankAccsInStr.toString());
         }
     }
 
@@ -117,6 +130,11 @@ public class ManagerMenuController {
     @FXML
     private void handleBonusFunds(ActionEvent event) {
         //showAlert("Bonus Funds");
+    }
+
+    @FXML
+    private void handleVerifyAccounts(ActionEvent event) {
+        SceneManager.getInstance().changeScene("VerifyAccounts.fxml");
     }
 
     @FXML

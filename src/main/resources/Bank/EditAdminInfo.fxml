@@ -11,7 +11,7 @@
     <spacing>10</spacing>
 
     <Label text="Admins:"/>
-    <Label fx:id="dynamicLabel" text="Default Text"/>
+    <Label fx:id="dynamicLabel" text="Default Text" styleClass="subtitle-label"/>
     <TextField fx:id="inputField" promptText="choose"/>
     <Label text="enter:"/>
     <TextField fx:id="nameField" promptText="Name"/>

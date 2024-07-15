@@ -1,4 +1,4 @@
-package ir.ac.kntu;
+package Bank;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -14,6 +14,7 @@ public class PayaTransactionOptions {
             BankSystem.doPayaTransaction(payaTransaction);
             payaTransaction.setDone(true);
         }
+        SceneManager.getInstance().changeScene("ManagerMenu.fxml");
     }
 
     @FXML

@@ -1,4 +1,4 @@
-package ir.ac.kntu;
+package Bank;
 
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.StringProperty;
@@ -31,6 +31,6 @@ public class ShowBankTreasury {
 
     @FXML
     private void handleBack(ActionEvent event) {
-        SceneManager.getInstance().changeScene("UserMenu.fxml");
+        SceneManager.getInstance().changeScene("ManagerMenu.fxml");
     }
 }

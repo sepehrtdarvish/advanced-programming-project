@@ -1,4 +1,4 @@
-package ir.ac.kntu;
+package Bank;
 
 import java.util.Date;
 import java.util.Objects;

@@ -15,6 +15,6 @@
     <Button text="Interbank Bridge Transfer (Pol)" onAction="#handleInterbankBridge"/>
     <Button text="Stable Interbank Transfer (Paya)" onAction="#handleStableInterbank"/>
     <Button text="Feri to Feri" onAction="#handleFeriToFeri"/>
-    <Button text="Through Contacts" onAction="#handleFeriToFeri"/>
+    <Button text="Through Contacts" onAction="#handleContact"/>
     <Button text="Back" onAction="#handleBack"/>
 </VBox>

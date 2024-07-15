@@ -1,4 +1,4 @@
-package ir.ac.kntu;
+package Bank;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -37,11 +37,16 @@ public class PayaOneByOneController {
 
     @FXML
     private void handleSubmit(ActionEvent event) {
-        List<String> selectedTransactions = new ArrayList<>();
+        List<PayaTransaction> selectedTransactions = new ArrayList<>();
+        for (PayaTransaction payaTransaction: BankSystem.getPayaTransactions()){
+            if(!payaTransaction.getDone()){
+                selectedTransactions.add(payaTransaction);
+            }
+        }
         for (int i = 0; i < checkBoxList.size(); i++) {
             if (checkBoxList.get(i).isSelected()) {
-                BankSystem.doPayaTransaction(payaTransactions.get(i));
-                payaTransactions.get(i).setDone(true);
+                BankSystem.doPayaTransaction(selectedTransactions.get(i));
+                selectedTransactions.get(i).setDone(true);
             } else {
                 payaTransactions.get(i).setDone(true);
             }

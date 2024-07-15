@@ -10,15 +10,15 @@
     <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
     <spacing>10</spacing>
 
-    <Label fx:id="label1" text="commission CardToCard:" />
+    <Label fx:id="label1" text="commission CardToCard:" styleClass="question"/>
     <TextField fx:id="textField1" />
     <Button text="Submit" onAction="#updateVariable1"/>
 
-    <Label fx:id="label2" text="commission InterbankBridge" />
+    <Label fx:id="label2" text="commission InterbankBridge" styleClass="question"/>
     <TextField fx:id="textField2" />
     <Button text="Submit" onAction="#updateVariable2"/>
 
-    <Label fx:id="label3" text= "commission paya" />
+    <Label fx:id="label3" text= "commission paya" styleClass="question"/>
     <TextField fx:id="textField3" />
     <Button text="Submit" onAction="#updateVariable3"/>
     <Button text="Back" onAction="#BackButton"/>

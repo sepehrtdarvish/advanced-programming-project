@@ -1,10 +1,11 @@
-package ir.ac.kntu;
+package Bank;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class AdminSignInFormController {
 
@@ -71,6 +72,14 @@ public class AdminSignInFormController {
             isValid = false;
         }
 
+        boolean valid = true;
+        for (Admin admin : BankSystem.getAdmins().values()) {
+            if (Objects.equals(admin.getPhoneNumber(), phoneNumber)) {
+                showAlert("error", "phone number already exists");
+                valid = false;
+            }
+        }
+
         List<SupportType> supportTypes = getSelectedSupportTypes();
         AdminType adminType = getSelectedAdminType();
 
@@ -79,7 +88,7 @@ public class AdminSignInFormController {
             isValid = false;
         }
 
-        if (isValid) {
+        if (isValid && valid) {
             Admin admin = new Admin(firstName, lastName, phoneNumber, nationalCode, password, adminType, supportTypes);
             BankSystem.addAdmin(admin);
             SceneManager.getInstance().changeScene("ManagerMenu.fxml");

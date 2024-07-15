@@ -1,5 +1,4 @@
-package ir.ac.kntu;
-
+package Bank;
 import java.util.Date;
 
 public class User {

@@ -1,4 +1,4 @@
-package ir.ac.kntu;
+package Bank;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -34,15 +34,10 @@ public class AdminLogInFormController {
         String password = passwordField.getText();
 
         Admin admin = BankSystem.getAdmins().get(phoneNumber);
+
         if (admin.getPassword().equals(password)) {
-            if (admin.getAdminType().equals(AdminType.Manager)) {
-                UserWorking.admin = admin;
-                SceneManager.getInstance().changeScene("ManagerMenu.fxml");
-            }
-            if (admin.getAdminType().equals(AdminType.MassageSupporter)) {
-                UserWorking.admin = admin;
-                SceneManager.getInstance().changeScene("AdminMenu.fxml");
-            }
+            UserWorking.admin = admin;
+            SceneManager.getInstance().changeScene("ManagerMenu.fxml");
         } else {
             passwordError.setText("invalid");
         }

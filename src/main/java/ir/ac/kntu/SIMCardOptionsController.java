@@ -1,4 +1,4 @@
-package ir.ac.kntu;
+package Bank;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
@@ -9,12 +9,15 @@ public class SIMCardOptionsController {
 
     @FXML
     private void handleMySIM() {
-        //showAlert("Your SIM Card Credit:\n" + String.valueOf(UserWorking.bankAccount.getSimCard()));
-    }
+        SceneManager.getInstance().changeScene("ShowSIMCardCredit.fxml");
+        ShowSIMCardCredit controller = (ShowSIMCardCredit) SceneManager.getInstance().getCurrentController();
+        if (controller != null) {
+            controller.setVariable(String.valueOf(UserWorking.bankAccount.getSimCard()));
+        }    }
 
     @FXML
     private void handleChargeSIM() {
-        //showAlert("Button 2 clicked!");
+        SceneManager.getInstance().changeScene("ChargeSIMCardOptions.fxml");
     }
 
     @FXML

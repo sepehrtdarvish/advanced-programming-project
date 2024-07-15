@@ -42,16 +42,16 @@
 .button-container {
     -fx-alignment: center;
     -fx-padding: 20px;
-    -fx-background-color: #3a3a3a; /* پس‌زمینه داخلی جعبه‌ها */
-    -fx-border-color: #ff5f6d; /* رنگ کادر */
-    -fx-border-width: 3px; /* ضخامت کادر */
+    -fx-background-color: #3a3a3a;
+    -fx-border-color: #ff5f6d;
+    -fx-border-width: 3px;
     -fx-border-radius: 15px;
     -fx-background-radius: 15px;
     -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.8), 20, 0.5, 0, 0);
 }
 
 .button {
-    -fx-background-color: linear-gradient(to bottom right, #ff5f6d, #ffc371); /* پس‌زمینه دکمه‌ها به حالت مطلوب */
+    -fx-background-color: linear-gradient(to bottom right, #ff5f6d, #ffc371);
     -fx-text-fill: #ffffff;
     -fx-font-size: 16px;
     -fx-border-color: transparent;

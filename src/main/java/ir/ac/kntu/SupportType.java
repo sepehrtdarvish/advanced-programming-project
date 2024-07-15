@@ -1,4 +1,4 @@
-package ir.ac.kntu;
+package Bank;
 
 enum SupportType{
     transferProblems,

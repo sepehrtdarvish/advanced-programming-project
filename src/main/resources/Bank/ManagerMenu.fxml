@@ -18,5 +18,6 @@
     <Button text="Settings" onAction="#handleSettings"/>
     <Button text="Paya transactions" onAction="#handlePayaTransactions"/>
     <Button text="Bonus Funds" onAction="#handleBonusFunds"/>
+    <Button text="Verify Accounts" onAction="#handleVerifyAccounts"/>
     <Button text="Log out" onAction="#handleLogOut"/>
 </VBox>

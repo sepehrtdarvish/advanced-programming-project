@@ -1,4 +1,4 @@
-package ir.ac.kntu;
+package Bank;
 
 import java.util.ArrayList;
 import java.util.Date;
@@ -13,6 +13,7 @@ public class BankAccount extends User {
     private List<BankAccount> contacts = new ArrayList<>();
     private List<InvestmentFund> investmentFunds = new ArrayList<>();
     InvestmentFund savingInvFund = new InvestmentFund("REMAINING", FundType.REMAINING, false);
+    private static List<Loan> loans = new ArrayList<>();
 
 
 
@@ -22,12 +23,20 @@ public class BankAccount extends User {
         this.balance = 0.0;
         this.simCard = 0.0;
         this.date = new Date();
+        investmentFunds.add(savingInvFund);
+    }
+
+    public static void addLoan(Loan loan){
+        loans.add(loan);
     }
 
     public double getSimCard() {
         return simCard;
     }
 
+    public List<Loan> getLoans(){
+        return loans;
+    }
     public List<Transaction> getTransactions(){
         return transactions;
     }
@@ -38,6 +47,10 @@ public class BankAccount extends User {
 
     public List<InvestmentFund> getInvestmentFund(){
         return investmentFunds;
+    }
+
+    public void addContact(BankAccount bankAccount){
+        contacts.add(bankAccount);
     }
 
     public void addInvestmentFund(InvestmentFund investmentFund){
@@ -53,15 +66,15 @@ public class BankAccount extends User {
     }
 
     public void easyDeposit(double amount) {
-        UserWorking.bankAccount.balance += amount;
+        balance += amount;
     }
 
     public void easyWithdraw(double amount) {
-        UserWorking.bankAccount.balance -= amount;
+        balance -= amount;
     }
 
     public void plusSIMCard(double amount){
-        UserWorking.bankAccount.simCard += amount;
+        simCard += amount;
     }
 
     @Override

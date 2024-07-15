@@ -1,4 +1,4 @@
-package ir.ac.kntu;
+package Bank;
 
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.StringProperty;
@@ -27,5 +27,10 @@ public class ShowContactsPageController {
 
     public StringProperty variableProperty() {
         return variable;
+    }
+
+    @FXML
+    private void handleBack() {
+        SceneManager.getInstance().changeScene("UserMenu.fxml");
     }
 }

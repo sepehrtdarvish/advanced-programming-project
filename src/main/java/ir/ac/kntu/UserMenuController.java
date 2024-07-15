@@ -1,5 +1,4 @@
-package ir.ac.kntu;
-
+package Bank;
 
 import javafx.fxml.FXML;
 
@@ -61,18 +60,7 @@ public class UserMenuController {
 
     @FXML
     private void handleContacts() {
-        SceneManager.getInstance().changeScene("ShowTransactionPage.fxml");
-        String string = "";
-        int index = 0;
-        for (BankAccount bankAccount: UserWorking.bankAccount.getContacts()){
-            index += 1;
-            string += ("-------------------------------------------------  " + index + "\nAccount Number: " + bankAccount.getAccountNumber() + "\nName: " + bankAccount.getFirstName() + " " + bankAccount.getLastName() + "\nPhone Number: " + bankAccount.getPhoneNumber() + "\n-------------------------------------------------");
-        }
-        ShowContactsPageController controller = (ShowContactsPageController) SceneManager.getInstance().getCurrentController();
-        if (controller != null) {
-            controller.setVariable(string);
-        }
-
+        SceneManager.getInstance().changeScene("ContactOptions.fxml");
     }
 
     @FXML
@@ -87,7 +75,12 @@ public class UserMenuController {
 
     @FXML
     private void handlePhoneCredit() {
-        // منطق مربوط به Phone Credit را اینجا بنویسید
+        SceneManager.getInstance().changeScene("SIMCardOptions.fxml");
+    }
+
+    @FXML
+    private void handleLoans() {
+        SceneManager.getInstance().changeScene("LoansOptions.fxml");
     }
 
     @FXML

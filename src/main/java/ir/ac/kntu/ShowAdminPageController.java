@@ -1,4 +1,4 @@
-package ir.ac.kntu;
+package Bank;
 
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.StringProperty;

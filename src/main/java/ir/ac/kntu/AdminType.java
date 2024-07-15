@@ -1,4 +1,4 @@
-package ir.ac.kntu;
+package Bank;
 
 public enum AdminType {
     Manager("Manager"),
